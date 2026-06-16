@@ -1,0 +1,8 @@
+# Build output
+dist/
+
+# Logs
+*.log
+
+# Uploads (if handling file uploads)
+uploads/
