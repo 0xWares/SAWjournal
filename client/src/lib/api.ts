@@ -116,10 +116,8 @@ class ApiClient {
         } catch (refreshError) {
           processQueue(refreshError, null);
           isRefreshing = false;
-          // Token refresh failed — redirect to login
-          if (typeof window !== "undefined") {
-            window.location.href = "/auth/login";
-          }
+          // Token refresh failed — clear auth (ProtectedRoute handles redirect)
+          useAuthStore.getState().clearAuth();
           throw refreshError;
         }
       }
